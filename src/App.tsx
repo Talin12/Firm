@@ -10,13 +10,13 @@
 
 import { motion } from "motion/react";
 import caLogo from "./assets/ca-logo.png";
-import { 
-  Briefcase, 
-  Globe, 
-  ShieldCheck, 
-  TrendingUp, 
-  Menu, 
-  X 
+import {
+  Briefcase,
+  Globe,
+  ShieldCheck,
+  TrendingUp,
+  Menu,
+  X
 } from "lucide-react";
 import { useState, useEffect } from "react";
 
@@ -42,26 +42,25 @@ const Navbar = () => {
   ];
 
   return (
-    <nav 
-      className={`fixed z-50 transition-all duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
-        isScrolled 
-          ? "top-4 sm:top-6 left-4 right-4 max-w-5xl mx-auto rounded-full bg-white/95 backdrop-blur-md shadow-[0_8px_30px_rgb(0,0,0,0.12)] py-3 px-6 md:px-10 border border-zinc-200/50" 
-          : "top-2 md:top-4 lg:top-6 left-2 md:left-4 lg:left-6 right-2 md:right-4 lg:right-6 rounded-t-[2rem] lg:rounded-t-[3rem] bg-transparent py-5 px-6 md:px-12"
-      }`}
+    <nav
+      className={`fixed z-50 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${isScrolled
+          ? "top-2 md:top-4 lg:top-6 left-2 md:left-4 lg:left-6 right-2 md:right-4 lg:right-6 rounded-full bg-white/95 backdrop-blur-md shadow-[0_8px_30px_rgb(0,0,0,0.08)] py-4 px-6 md:px-12 border border-zinc-200/50"
+          : "top-2 md:top-4 lg:top-6 left-2 md:left-4 lg:left-6 right-2 md:right-4 lg:right-6 rounded-t-[2rem] lg:rounded-t-[3rem] bg-transparent py-6 px-6 md:px-12"
+        }`}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <div className="flex items-center space-x-4">
-          <div className="relative w-12 h-12 md:w-14 md:h-14 flex items-center justify-center p-1">
-            <img 
-              src={caLogo} 
-              alt="CA Logo" 
-              className="w-full h-full object-contain transition-all duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+          <div className="relative w-12 h-12 md:w-16 md:h-16 flex items-center justify-center p-1">
+            <img
+              src={caLogo}
+              alt="CA Logo"
+              className="w-full h-full object-contain transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
               style={{ filter: isScrolled ? "none" : "brightness(0) invert(1)" }}
             />
           </div>
           <div className="flex flex-col leading-tight">
             <span className={`text-xl md:text-2xl font-bold tracking-tight transition-colors duration-700 ${isScrolled ? "text-zinc-900" : "text-white"}`}>
-              BADRINARAYANAN & ​ASSOCIATES.
+              ABC ASSOCIATES
             </span>
             <span className={`text-[10px] md:text-xs font-medium tracking-widest uppercase transition-colors duration-700 ${isScrolled ? "text-zinc-500" : "text-zinc-300 opacity-80"}`}>
               Chartered Accountants
@@ -75,9 +74,8 @@ const Navbar = () => {
             <a
               key={link.name}
               href={link.href}
-              className={`text-sm font-semibold transition-colors duration-500 hover:opacity-70 ${
-                isScrolled ? "text-zinc-800" : "text-white"
-              }`}
+              className={`text-sm font-semibold transition-colors duration-500 hover:opacity-70 ${isScrolled ? "text-zinc-800" : "text-white"
+                }`}
             >
               {link.name}
             </a>
@@ -85,7 +83,7 @@ const Navbar = () => {
         </div>
 
         {/* Mobile Menu Toggle */}
-        <button 
+        <button
           className="lg:hidden"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
@@ -99,7 +97,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           className="absolute top-full left-0 right-0 bg-white shadow-2xl p-8 flex flex-col space-y-6 lg:hidden"
@@ -131,16 +129,17 @@ const Hero = () => {
             loop
             muted
             playsInline
+            poster="https://res.cloudinary.com/duk9coqow/video/upload/so_0/v1774407958/Animate_coffee_in_202603250833_paedhc.jpg"
             className="w-full h-full object-cover opacity-60"
           >
-            <source 
-              src="https://res.cloudinary.com/duk9coqow/video/upload/v1774407958/Animate_coffee_in_202603250833_paedhc.mp4" 
-              type="video/mp4" 
+            <source
+              src="https://res.cloudinary.com/duk9coqow/video/upload/v1774407958/Animate_coffee_in_202603250833_paedhc.mp4"
+              type="video/mp4"
             />
           </video>
           <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/20" />
         </div>
-        
+
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -200,7 +199,7 @@ const ValueProposition = () => {
       {/* This header will occupy space after hero */}
       <div className="flex items-center border-b border-zinc-200/60 pb-16">
         <div className="max-w-7xl mx-auto px-6 md:px-12 w-full">
-          <motion.h2 
+          <motion.h2
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -219,11 +218,11 @@ const ValueProposition = () => {
               <motion.div
                 key={value.title}
                 animate={{ y: [0, -4, 0] }}
-                transition={{ 
-                  duration: 4, 
-                  repeat: Infinity, 
+                transition={{
+                  duration: 4,
+                  repeat: Infinity,
                   ease: "easeInOut",
-                  delay: index * 0.4 
+                  delay: index * 0.4
                 }}
               >
                 <motion.div
@@ -264,15 +263,15 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0">
         <div className="flex items-center space-x-3">
           <div className="w-10 h-10 flex items-center justify-center">
-            <img 
-              src={caLogo} 
-              alt="CA Logo" 
+            <img
+              src={caLogo}
+              alt="CA Logo"
               className="w-full h-full object-contain"
             />
           </div>
           <div className="flex flex-col leading-none">
             <span className="text-lg font-bold tracking-tight text-zinc-900">
-              BADRINARAYANAN & ​ASSOCIATES.
+              ABC ASSOCIATES
             </span>
             <span className="text-[8px] font-medium tracking-widest uppercase text-zinc-500">
               Chartered Accountants
@@ -280,7 +279,7 @@ const Footer = () => {
           </div>
         </div>
         <div className="text-zinc-500 text-sm">
-          © {new Date().getFullYear()} P Singhal & Co. All rights reserved.
+          © {new Date().getFullYear()} ABC Associates. All rights reserved.
         </div>
         <div className="flex space-x-6 text-sm font-medium text-zinc-600">
           <a href="#" className="hover:text-black">Privacy Policy</a>
